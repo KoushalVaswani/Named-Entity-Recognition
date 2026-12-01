@@ -1,0 +1,23 @@
+import spacy
+from importlib.metadata import version
+
+spacy_v = spacy.__version__
+model_v = version("en_core_web_md")
+url = (
+    "https://github.com/explosion/spacy-models/releases/download/"
+    f"en_core_web_md-{model_v}/en_core_web_md-{model_v}-py3-none-any.whl"
+)
+
+reqs = f"""streamlit
+spacy=={spacy_v}
+en_core_web_md @ {url}
+"""
+
+with open("requirements.txt", "w") as f:
+    f.write(reqs)
+
+print(reqs)
+
+assert f"spacy=={spacy_v}" in reqs
+assert "en_core_web_md @" in reqs
+print("Step 6 OK")
